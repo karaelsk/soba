@@ -21,9 +21,9 @@ function fmt(n){ return (n===null||n===undefined||n==='') ? '—' : nf.format(Ma
 function signed(n){ if(n===null||n===undefined||n==='') return '—';
   const v=Math.round(Number(n)); return (v>0?'+':'')+nf.format(v); }
 function pct(n){ if(n===null||n===undefined||n==='') return '—';
-  let v=Number(n); if(Math.abs(v)<=1) v*=100; return v.toFixed(1).replace('.',',')+'%'; }
+  return (Number(n)*100).toFixed(1).replace('.',',')+'%'; }   // доля -> проценты
 function signedPct(n){ if(n===null||n===undefined||n==='') return '—';
-  let v=Number(n); if(Math.abs(v)<=1) v*=100; return (v>0?'+':'')+v.toFixed(1).replace('.',',')+'%'; }
+  const v=Number(n)*100; return (v>0?'+':'')+v.toFixed(1).replace('.',',')+'%'; }   // доля -> проценты
 function cls(n){ return (n>0)?'up':(n<0)?'down':'flat'; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -89,7 +89,7 @@ function renderKpis(list){
     <div class="k-label">${esc(label)}</div><div class="k-value">${value}</div>
     ${sub?`<div class="k-sub">${sub}</div>`:''}</div>`;
   document.getElementById('kpis').innerHTML =
-    card('Суммарно за месяц', fmt(k.total), 'просмотры всех каналов', true) +
+    card('Текущий месяц', fmt(k.total), 'просмотры всех каналов', true) +
     card('Лидер', esc(k.leader?shortName(k.leader):'—'), k.leader?fmt(k.leader.views_month)+' просмотров':'') +
     card('Рост / падение', `<span class="up">${k.rising}</span> / <span class="down">${k.falling}</span>`, 'каналов') +
     card('Лучший прирост', k.best?`<span class="up">${signedPct(k.best.delta_pct)}</span>`:'—', k.best?esc(shortName(k.best)):'') +
